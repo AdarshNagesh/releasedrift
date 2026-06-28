@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — ReleaseDrift</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, 'Segoe UI', sans-serif; background: #F4F5F7; color: #172B4D; line-height: 1.7; }
+    header { background: #1F3864; color: white; padding: 28px 0; }
+    header .inner { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+    header h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
+    header p { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 4px; }
+    nav { background: #162d55; border-top: 1px solid rgba(255,255,255,0.1); }
+    nav .inner { max-width: 760px; margin: 0 auto; padding: 0 24px; display: flex; gap: 6px; }
+    nav a { display: inline-block; color: rgba(255,255,255,0.75); font-size: 13px; padding: 10px 14px; text-decoration: none; }
+    nav a:hover { color: white; }
+    main { max-width: 760px; margin: 40px auto; padding: 0 24px 60px; }
+    h2 { font-size: 17px; font-weight: 700; color: #1F3864; margin: 36px 0 10px; border-bottom: 2px solid #DFE1E6; padding-bottom: 6px; }
+    p { font-size: 14px; color: #172B4D; margin-bottom: 10px; }
+    ul { font-size: 14px; color: #172B4D; margin: 8px 0 10px 22px; }
+    ul li { margin-bottom: 6px; }
+    .badge { display: inline-block; background: #E2EFDA; color: #548235; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 4px; margin-bottom: 14px; }
+    .highlight { background: #EAF2FF; border-left: 4px solid #4472C4; border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 16px 0; font-size: 14px; }
+    footer { text-align: center; font-size: 12px; color: #6B778C; margin-top: 48px; padding-top: 24px; border-top: 1px solid #DFE1E6; }
+    a { color: #4472C4; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <h1>📈 ReleaseDrift — Privacy Policy</h1>
+      <p>Effective date: June 2026 &nbsp;·&nbsp; Last updated: June 2026</p>
+    </div>
+  </header>
+  <nav>
+    <div class="inner">
+      <a href="index.html">Home</a>
+      <a href="help.html">Help</a>
+    </div>
+  </nav>
+
+  <main>
+    <span class="badge">GDPR Compliant</span>
+
+    <p>ReleaseDrift is an Atlassian Forge application that runs entirely within the Atlassian platform. This privacy policy explains what data ReleaseDrift accesses, what it stores, and how it is protected.</p>
+
+    <div class="highlight">
+      <strong>Short version:</strong> ReleaseDrift reads your Jira project and sprint data to compute scope drift. It stores only baseline snapshots inside Atlassian's own Forge Storage — no data ever leaves Atlassian infrastructure.
+    </div>
+
+    <h2>1. What Data Is Accessed</h2>
+    <p>ReleaseDrift accesses the following data via Atlassian APIs, using your authenticated session:</p>
+    <ul>
+      <li>Jira project metadata (project key, name, issue types, fix versions)</li>
+      <li>Sprint data (sprint names, start dates, end dates, completion dates) from Jira Agile boards</li>
+      <li>Issue metadata: issue key, issue type, status, story points (or equivalent numeric field), fix version assignment</li>
+      <li>Board configuration and field definitions (to auto-detect the story points field)</li>
+    </ul>
+    <p>ReleaseDrift does <strong>not</strong> access issue descriptions, comments, attachments, user names, email addresses, or any other personal or content data.</p>
+
+    <h2>2. What Is Stored</h2>
+    <p>ReleaseDrift stores only the following in <strong>Atlassian Forge Storage</strong> — a key-value store provided by Atlassian that is scoped per app, per Atlassian site:</p>
+    <ul>
+      <li><strong>Baseline snapshots:</strong> A list of issue keys and their story point values at the time the baseline was taken, along with the total story point count and snapshot date. This is used to calculate scope drift over time.</li>
+      <li><strong>Project settings:</strong> Your configuration choices (story points field, done statuses, included issue types) stored per project key.</li>
+    </ul>
+
+    <h2>3. What Is NOT Stored</h2>
+    <ul>
+      <li>No personal data of any kind (names, emails, user IDs)</li>
+      <li>No issue content (descriptions, comments, attachments)</li>
+      <li>No data is sent to external servers, third-party analytics, or any system outside Atlassian infrastructure</li>
+      <li>No cookies or tracking technologies are used</li>
+    </ul>
+
+    <h2>4. Data Retention</h2>
+    <p>Data stored by ReleaseDrift persists until one of the following occurs:</p>
+    <ul>
+      <li>You take a new baseline snapshot for a fix version (overwrites the previous one)</li>
+      <li>You uninstall the ReleaseDrift app from your Atlassian site</li>
+      <li>Atlassian removes the data as part of their standard Forge Storage lifecycle policies</li>
+    </ul>
+    <p>ReleaseDrift has no ability to delete your Jira data — it only reads it.</p>
+
+    <h2>5. Data Location &amp; Security</h2>
+    <p>All data accessed and stored by ReleaseDrift remains within Atlassian's infrastructure. Forge Storage is encrypted at rest and in transit, and is isolated per Atlassian Cloud site. ReleaseDrift has no backend servers of its own.</p>
+    <p>Access to Jira data is governed by your existing Atlassian permissions — ReleaseDrift can only access projects and issues that the installing user has permission to view.</p>
+
+    <h2>6. GDPR Compliance</h2>
+    <p>ReleaseDrift is designed with data minimisation in mind:</p>
+    <ul>
+      <li><strong>Lawful basis:</strong> Data is processed on the basis of legitimate interest (providing the release scope tracking service you installed the app for).</li>
+      <li><strong>Data minimisation:</strong> Only the minimum data required to compute scope drift is accessed; no personal data is processed or stored.</li>
+      <li><strong>Right to erasure:</strong> Uninstalling the app removes all stored data. There is no personal data to erase.</li>
+      <li><strong>Data transfers:</strong> No data is transferred outside Atlassian's infrastructure.</li>
+    </ul>
+
+    <h2>7. Third Parties</h2>
+    <p>ReleaseDrift does not share data with any third parties and uses no third-party SDKs, analytics, or tracking services. The app uses only Atlassian's Forge APIs and bridge libraries.</p>
+
+    <h2>8. Children's Privacy</h2>
+    <p>ReleaseDrift is a professional tool intended for use within organisations and does not knowingly collect data from anyone under 16 years of age.</p>
+
+    <h2>9. Changes to This Policy</h2>
+    <p>If this privacy policy changes, the updated version will be posted here with a revised effective date. Continued use of ReleaseDrift after changes constitutes acceptance of the new policy.</p>
+
+    <h2>10. Contact</h2>
+    <p>For privacy questions or concerns, please contact: <a href="mailto:adarshadi90@gmail.com">adarshadi90@gmail.com</a></p>
+
+    <footer>
+      <p>ReleaseDrift &copy; 2026 &nbsp;·&nbsp; Built on Atlassian Forge &nbsp;·&nbsp; <a href="help.html">Help</a> &nbsp;·&nbsp; <a href="index.html">Home</a></p>
+    </footer>
+  </main>
+</body>
+</html>

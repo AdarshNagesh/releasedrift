@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Help — ReleaseDrift</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, 'Segoe UI', sans-serif; background: #F4F5F7; color: #172B4D; line-height: 1.7; }
+    header { background: #1F3864; color: white; padding: 32px 0 28px; }
+    header .inner { max-width: 860px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 18px; }
+    header .icon { font-size: 40px; }
+    header h1 { font-size: 24px; font-weight: 800; }
+    header p { font-size: 14px; color: rgba(255,255,255,0.7); margin-top: 2px; }
+    nav { background: #162d55; border-top: 1px solid rgba(255,255,255,0.1); }
+    nav .inner { max-width: 860px; margin: 0 auto; padding: 0 24px; display: flex; gap: 6px; flex-wrap: wrap; }
+    nav a { display: inline-block; color: rgba(255,255,255,0.75); font-size: 13px; padding: 10px 14px; text-decoration: none; transition: color 0.15s; }
+    nav a:hover { color: white; }
+    .layout { max-width: 860px; margin: 32px auto; padding: 0 24px 60px; display: grid; grid-template-columns: 200px 1fr; gap: 32px; }
+    @media (max-width: 680px) { .layout { grid-template-columns: 1fr; } aside { display: none; } }
+    aside { position: sticky; top: 24px; align-self: start; }
+    aside h3 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #6B778C; margin-bottom: 10px; }
+    aside a { display: block; font-size: 13px; color: #4472C4; text-decoration: none; padding: 4px 0; border-left: 3px solid transparent; padding-left: 10px; margin-bottom: 2px; }
+    aside a:hover { border-left-color: #4472C4; color: #1F3864; }
+    article section { margin-bottom: 48px; }
+    h2 { font-size: 20px; font-weight: 800; color: #1F3864; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid #DFE1E6; }
+    h3 { font-size: 15px; font-weight: 700; color: #1F3864; margin: 20px 0 8px; }
+    p { font-size: 14px; margin-bottom: 10px; }
+    ul, ol { font-size: 14px; margin: 8px 0 12px 22px; }
+    li { margin-bottom: 6px; }
+    .steps { list-style: none; margin-left: 0; counter-reset: steps; }
+    .steps li { counter-increment: steps; display: flex; gap: 14px; margin-bottom: 16px; align-items: flex-start; }
+    .steps li::before { content: counter(steps); background: #1F3864; color: white; font-weight: 800; font-size: 13px; min-width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .steps li .content { flex: 1; }
+    .steps li strong { display: block; font-size: 14px; color: #1F3864; }
+    .steps li span { font-size: 13px; color: #6B778C; }
+    .tip { background: #EAF2FF; border-left: 4px solid #4472C4; border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 14px 0; font-size: 13px; }
+    .warn { background: #FFFBE6; border-left: 4px solid #F0AD00; border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 14px 0; font-size: 13px; }
+    .faq-item { background: white; border: 1px solid #DFE1E6; border-radius: 8px; padding: 16px 20px; margin-bottom: 12px; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 14px; color: #1F3864; }
+    .faq-item p { margin: 0; font-size: 13px; color: #6B778C; }
+    .score-block { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
+    .score-card { flex: 1; min-width: 140px; background: white; border: 1px solid #DFE1E6; border-radius: 8px; padding: 14px; }
+    .score-card .label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: #6B778C; margin-bottom: 4px; }
+    .score-card .pts { font-size: 22px; font-weight: 900; color: #1F3864; }
+    .score-card .desc { font-size: 11px; color: #6B778C; margin-top: 4px; }
+    .chip { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+    .chip.green { background: #E2EFDA; color: #548235; }
+    .chip.amber { background: #FFEB9C; color: #9C6500; }
+    .chip.red { background: #FFC7CE; color: #C00000; }
+    footer { text-align: center; font-size: 12px; color: #6B778C; margin-top: 32px; padding-top: 20px; border-top: 1px solid #DFE1E6; }
+    a { color: #4472C4; }
+    code { background: #F4F5F7; border: 1px solid #DFE1E6; border-radius: 3px; padding: 1px 5px; font-size: 12px; font-family: monospace; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <div class="icon">📈</div>
+      <div>
+        <h1>ReleaseDrift Help Centre</h1>
+        <p>Track release scope drift across sprints — right inside Jira</p>
+      </div>
+    </div>
+  </header>
+  <nav>
+    <div class="inner">
+      <a href="index.html">Home</a>
+      <a href="#what-is">What is it?</a>
+      <a href="#getting-started">Getting Started</a>
+      <a href="#baseline">Baseline Snapshot</a>
+      <a href="#scores">Drift &amp; Health Score</a>
+      <a href="#settings">Settings</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <div class="layout">
+    <aside>
+      <h3>Contents</h3>
+      <a href="#what-is">What is ReleaseDrift?</a>
+      <a href="#getting-started">Getting Started</a>
+      <a href="#baseline">Baseline Snapshot</a>
+      <a href="#scores">Drift &amp; Health Score</a>
+      <a href="#settings">Settings Guide</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </aside>
+
+    <article>
+
+      <section id="what-is">
+        <h2>What is ReleaseDrift?</h2>
+        <p>ReleaseDrift is a Jira panel app that answers one question: <strong>how much has your release scope grown since sprint kickoff?</strong></p>
+        <p>Software releases almost always expand beyond their original scope — stories get added mid-sprint, priorities change, bugs surface. Without visibility, this "scope drift" quietly erodes sprint velocity, delays delivery, and surprises stakeholders.</p>
+        <p>ReleaseDrift gives you:</p>
+        <ul>
+          <li>A <strong>Drift Score</strong> showing how much scope has grown vs. baseline (in story points and %)</li>
+          <li>A <strong>Release Health Score</strong> (0–100) combining scope discipline, completion rate, and sprint stability</li>
+          <li>Sprint-by-sprint scope growth charts and completion metrics</li>
+          <li>Per-issue-type breakdown so you can see where drift is coming from</li>
+          <li>A one-click <strong>PDF export</strong> for management reporting</li>
+        </ul>
+        <div class="tip">ReleaseDrift reads Jira data — it never modifies issues, sprints, or any project data.</div>
+      </section>
+
+      <section id="getting-started">
+        <h2>Getting Started</h2>
+        <ol class="steps">
+          <li>
+            <div class="content">
+              <strong>Enter your Project Key</strong>
+              <span>Type your Jira project key (e.g. <code>REL</code> or <code>MYPROJ</code>) into the Project Key field and click <em>Load Boards</em>. ReleaseDrift will find all Scrum boards for that project.</span>
+            </div>
+          </li>
+          <li>
+            <div class="content">
+              <strong>Select a Board &amp; Fix Version</strong>
+              <span>Choose the Scrum board you use for sprint planning. Once a board is selected, fix versions (releases) load automatically. Pick the release you want to track.</span>
+            </div>
+          </li>
+          <li>
+            <div class="content">
+              <strong>Take a Baseline Snapshot</strong>
+              <span>At the start of your release (or as early as possible), click <em>📸 Take Baseline Snapshot</em>. This records the current story points for all issues in the fix version. This is your "scope at kickoff" reference point.</span>
+            </div>
+          </li>
+          <li>
+            <div class="content">
+              <strong>Run Drift Analysis</strong>
+              <span>At any time during the release, click <em>▶ Run Drift Analysis</em>. ReleaseDrift fetches all sprints associated with the fix version, computes scope growth sprint-by-sprint, and shows you the full dashboard.</span>
+            </div>
+          </li>
+        </ol>
+        <div class="tip">You only need to take the baseline once per release. After that, click <em>Run Drift Analysis</em> at any point to get the latest picture.</div>
+      </section>
+
+      <section id="baseline">
+        <h2>What is a Baseline Snapshot?</h2>
+        <p>A <strong>baseline snapshot</strong> is a point-in-time record of all issues assigned to your fix version and their story point values at that moment.</p>
+        <p>It is used to answer: <em>"How many story points did this release start with?"</em></p>
+        <h3>When to take the baseline</h3>
+        <ul>
+          <li><strong>Best time:</strong> At release kickoff — the first sprint planning session where the fix version is assigned to a set of issues.</li>
+          <li><strong>Acceptable:</strong> End of sprint 1. You will lose visibility into sprint 1 drift, but sprints 2+ will be tracked accurately.</li>
+          <li><strong>Avoid:</strong> Mid-release after significant scope has already been added, as the baseline won't reflect the true starting point.</li>
+        </ul>
+        <div class="warn">You can re-take the baseline at any time using <em>📸 Re-snapshot Baseline</em>. This overwrites the previous baseline.</div>
+        <h3>What the baseline stores</h3>
+        <p>The baseline stores issue keys, their story points at snapshot time, and the total story point count. No issue content, descriptions, or user data is stored. See the <a href="privacy.html">Privacy Policy</a> for details.</p>
+      </section>
+
+      <section id="scores">
+        <h2>Understanding the Drift Score &amp; Health Score</h2>
+
+        <h3>Drift Score</h3>
+        <p>The drift score compares the <strong>current total story points</strong> in the fix version to the <strong>baseline story points</strong>.</p>
+        <ul>
+          <li><strong>+15% scope growth</strong> means 15% more story points have been added to the release since the baseline.</li>
+          <li>The signal is colour-coded: <span class="chip green">LOW</span> under 10%, <span class="chip amber">MEDIUM</span> 10–25%, <span class="chip red">HIGH</span> over 25%.</li>
+        </ul>
+        <p>If no baseline has been taken, drift cannot be computed. The drift banner will not appear.</p>
+
+        <h3>Release Health Score (0–100)</h3>
+        <p>The Health Score gives management a single number representing overall release health, combining three factors:</p>
+        <div class="score-block">
+          <div class="score-card">
+            <div class="label">Scope Discipline</div>
+            <div class="pts">40 pts</div>
+            <div class="desc">0% drift = 40 pts. &ge;50% drift = 0 pts. Linear between.</div>
+          </div>
+          <div class="score-card">
+            <div class="label">Completion Rate</div>
+            <div class="pts">40 pts</div>
+            <div class="desc">Story points delivered as a % of total. 100% done = 40 pts.</div>
+          </div>
+          <div class="score-card">
+            <div class="label">Sprint Stability</div>
+            <div class="pts">20 pts</div>
+            <div class="desc">% of sprints where added SP &lt; 10% of total. Measures churn.</div>
+          </div>
+        </div>
+        <ul>
+          <li><span class="chip green">HEALTHY</span> 80–100 &mdash; Release is well-controlled</li>
+          <li><span class="chip amber">AT RISK</span> 60–79 &mdash; Some drift or completion concerns</li>
+          <li><span class="chip red">CRITICAL</span> 0–59 &mdash; Significant scope creep or low delivery</li>
+        </ul>
+
+        <h3>Charts</h3>
+        <p><strong>Scope Growth Trend</strong> — line chart showing total story points per sprint. The dashed red line shows the baseline. The gap between the blue line and the baseline is your scope drift over time.</p>
+        <p><strong>Sprint Health</strong> — grouped bar chart showing Total SP, Added SP, and Done SP per sprint. Tall red bars indicate high scope additions in that sprint.</p>
+
+        <h3>Exporting to PDF</h3>
+        <p>After running an analysis, click <strong>📄 Export PDF</strong>. Your browser's print dialog opens — choose <em>Save as PDF</em> as the destination. Page 1 shows the executive summary (Health Score, KPIs, charts). Page 2 shows the detailed sprint and issue-type breakdown.</p>
+      </section>
+
+      <section id="settings">
+        <h2>Settings Configuration Guide</h2>
+        <p>Click the <strong>⚙ Settings</strong> button (visible after entering a project key) to configure ReleaseDrift for your project. Settings are saved per project key in Forge Storage.</p>
+
+        <h3>Story Points Field</h3>
+        <p>ReleaseDrift needs to know which Jira field holds story points for your project. It auto-detects this by looking for a field named "Story Points". If your project uses a different field (e.g. "Effort", "Estimate"), select it here.</p>
+        <div class="tip">If you see story points showing as 0 for all issues, the wrong field is likely selected.</div>
+
+        <h3>Done Statuses</h3>
+        <p>Select which statuses count as "done" for completion rate calculations. Typically these are statuses in the "Done" category (e.g. Done, Closed, Resolved). You can select multiple.</p>
+
+        <h3>Dropped Status</h3>
+        <p>Optionally, select a status that means an issue was dropped from scope (e.g. "Won't Do", "Dropped"). Dropped issues are tracked separately in the By Issue Type breakdown and excluded from completion calculations.</p>
+
+        <h3>Included Issue Types</h3>
+        <p>Select which issue types to include in the analysis. Epics and Sub-tasks are excluded by default. This ensures your story point counts reflect actual deliverable work.</p>
+
+        <div class="warn">After changing settings, click <em>▶ Run Drift Analysis</em> again to recalculate with the new configuration.</div>
+      </section>
+
+      <section id="faq">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <h3>Does ReleaseDrift work with team-managed (next-gen) projects?</h3>
+          <p>ReleaseDrift works with <strong>company-managed (classic) Jira projects</strong> that use Scrum boards and fix versions. Team-managed projects don't support fix versions in the same way, so ReleaseDrift is not recommended for team-managed projects at this time.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>What if my story points field is different from the default?</h3>
+          <p>Go to <strong>⚙ Settings</strong> and select the correct field from the Story Points Field dropdown. ReleaseDrift auto-detects the field named "Story Points" by default — if your project uses a custom field with a different name, select it manually. You can identify the correct field by checking Jira's field configuration or by searching for fields with numeric values.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How often should I run drift analysis?</h3>
+          <p>We recommend running it at the end of each sprint to track how scope evolved during that sprint, and again at major milestones (mid-release review, release retrospective). There's no cost to running it frequently — it reads live Jira data each time.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>What if a sprint has no issues with the fix version?</h3>
+          <p>Sprints are only included in the analysis if they contain at least one issue assigned to the selected fix version. Sprints with no matching issues are skipped automatically.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Can I track multiple fix versions for the same project?</h3>
+          <p>Yes — select a different fix version from the dropdown to analyse a different release. Each fix version has its own baseline stored independently.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Why does the Drift Score say "No baseline"?</h3>
+          <p>The drift score requires a baseline snapshot to compare against. Click <strong>📸 Take Baseline Snapshot</strong> to record the current scope. After that, Run Drift Analysis will show the drift percentage.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Who can see the analysis results?</h3>
+          <p>ReleaseDrift reads data using the permissions of the logged-in user. Any Jira user with access to the project can use ReleaseDrift for that project. Baseline snapshots in Forge Storage are scoped to the app and site, not to individual users.</p>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact &amp; Support</h2>
+        <p>Have a question, found a bug, or want to request a feature?</p>
+        <ul>
+          <li>Email: <a href="mailto:adarshadi90@gmail.com">adarshadi90@gmail.com</a></li>
+          <li>Privacy enquiries: <a href="mailto:adarshadi90@gmail.com">adarshadi90@gmail.com</a></li>
+        </ul>
+        <p>See also: <a href="privacy.html">Privacy Policy</a></p>
+        <footer>
+          <p>ReleaseDrift &copy; 2026 &nbsp;·&nbsp; Built on Atlassian Forge &nbsp;·&nbsp; <a href="index.html">Home</a></p>
+        </footer>
+      </section>
+
+    </article>
+  </div>
+</body>
+</html>
